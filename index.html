@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102b29">
+  <meta name="description" content="المعلّم الذكي: مساعد تعليمي لطلاب الثانوية العامة المصرية، يشرح الدروس ويحل الأسئلة خطوة بخطوة.">
+  <title>المعلّم الذكي AI | الثانوية العامة</title>
+  <style>
+    :root{--bg:#f3f6f5;--panel:#fff;--ink:#172b29;--muted:#71817e;--green:#123b36;--green2:#1d5a50;--gold:#d5b66b;--line:#e3eae7;--soft:#eaf2ef;--shadow:0 12px 35px #123b3610}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+    button,input,textarea{font:inherit}button{cursor:pointer}
+    .top{background:linear-gradient(120deg,#102b29,#1d5148);color:#fff;padding:18px max(18px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{display:flex;align-items:center;gap:12px}.logo{width:45px;height:45px;border-radius:14px;background:var(--gold);color:#183b35;display:grid;place-items:center;font-size:24px;font-weight:bold}
+    .brand h1{font-size:18px;margin:0 0 4px}.brand p{margin:0;color:#c9dcd6;font-size:12px}.status{font-size:12px;color:#e9d69e;border:1px solid #ffffff35;border-radius:20px;padding:7px 11px}
+    .layout{max-width:1180px;margin:24px auto;padding:0 16px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:18px}
+    aside,.main{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+    aside{padding:16px;height:max-content}.side-title{font-size:12px;color:var(--muted);margin:3px 8px 12px}
+    .nav{width:100%;border:0;background:transparent;color:var(--ink);padding:12px;border-radius:12px;text-align:right;display:flex;gap:10px;align-items:center;margin:3px 0;font-size:14px}
+    .nav.active,.nav:hover{background:var(--soft);color:var(--green2);font-weight:bold}.nav .ico{width:23px;text-align:center}
+    .side-note{margin-top:18px;padding:13px;background:#fbf7eb;border:1px solid #f0e5c8;border-radius:13px;color:#6d5b2e;font-size:12px;line-height:1.8}
+    .main{min-height:680px;display:flex;flex-direction:column;overflow:hidden}.hero{padding:22px 24px 16px;border-bottom:1px solid var(--line)}
+    .hero h2{font-size:21px;margin:0 0 8px}.hero p{margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+    .subjects{display:flex;gap:8px;overflow:auto;padding:13px 20px;border-bottom:1px solid var(--line)}
+    .subject{white-space:nowrap;border:1px solid var(--line);background:#fff;color:#4c625d;border-radius:22px;padding:8px 13px;font-size:12px}
+    .subject.active{background:var(--green);color:white;border-color:var(--green)}
+    .chat{padding:20px;display:flex;flex-direction:column;gap:14px;flex:1;min-height:360px;max-height:540px;overflow:auto;background:linear-gradient(#fff,#fcfdfc)}
+    .welcome{margin:auto;text-align:center;max-width:480px;padding:18px}.welcome .big{font-size:38px}.welcome h3{margin:10px 0 7px}.welcome p{color:var(--muted);font-size:13px;line-height:1.9}
+    .bubble{max-width:min(82%,680px);padding:13px 15px;border-radius:16px;line-height:1.9;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+    .user{align-self:flex-start;background:#e8f1ee;border:1px solid #d9e7e2;border-bottom-right-radius:5px}
+    .bot{align-self:flex-end;background:#f5f6f5;border:1px solid var(--line);border-bottom-left-radius:5px}
+    .bubble small{display:block;color:var(--muted);font-size:10px;margin-top:7px}
+    .composer{border-top:1px solid var(--line);padding:14px 16px 16px;background:#fff}
+    .attach-preview{display:none;margin:0 0 9px;font-size:12px;color:var(--green2)}
+    .compose-row{display:flex;gap:9px;align-items:flex-end}.compose-row textarea{resize:vertical;min-height:48px;max-height:130px;flex:1;border:1px solid var(--line);border-radius:14px;padding:13px;outline:none}
+    .compose-row textarea:focus{border-color:#8ab4a8}.icon-btn,.send{height:47px;min-width:47px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--green);font-size:18px}
+    .send{background:var(--green);color:white;border-color:var(--green);padding:0 20px;font-size:14px}.send:disabled{opacity:.5;cursor:not-allowed}
+    .hint{font-size:10px;color:var(--muted);margin:9px 4px 0;line-height:1.7}
+    .page{display:none;padding:22px;min-height:520px}.page.show{display:block}.page h2{margin-top:0}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+    .card{border:1px solid var(--line);border-radius:15px;padding:16px;background:#fff}.card .symbol{font-size:25px}.card h3{font-size:15px;margin:9px 0 6px}.card p{font-size:12px;color:var(--muted);line-height:1.8;margin:0}
+    .quiz-q{font-size:16px;line-height:1.9;margin:15px 0}.answer{display:block;width:100%;text-align:right;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;background:#fff}.answer:hover{border-color:var(--green2);background:var(--soft)}
+    .footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+    @media(max-width:760px){.layout{grid-template-columns:1fr;margin:14px auto}.top{padding:14px 16px}.brand h1{font-size:16px}.status{font-size:10px}.layout aside{display:flex;overflow:auto;gap:4px;padding:8px}.side-title,.side-note{display:none}.nav{white-space:nowrap;width:auto;margin:0;padding:10px;font-size:12px}.main{min-height:650px}.hero{padding:18px}.hero h2{font-size:18px}.chat{max-height:480px;min-height:350px;padding:14px}.bubble{max-width:92%}.compose-row{gap:6px}.send{padding:0 14px}}
+  </style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="logo">م</div><div><h1>المعلّم الذكي AI</h1><p>رفيقك في الثانوية العامة المصرية</p></div></div>
+  <div class="status">الصف الثالث الثانوي · علمي علوم</div>
+</header>
+<div class="layout">
+  <aside>
+    <div class="side-title">القائمة الرئيسية</div>
+    <button class="nav active" data-page="chat"><span class="ico">✦</span> المساعد الذكي</button>
+    <button class="nav" data-page="subjects"><span class="ico">▦</span> المواد الدراسية</button>
+    <button class="nav" data-page="exams"><span class="ico">✓</span> اختبارات تدريبية</button>
+    <button class="nav" data-page="library"><span class="ico">▤</span> المكتبة التعليمية</button>
+    <button class="nav" data-page="progress"><span class="ico">◷</span> تقدمي الدراسي</button>
+    <div class="side-note">تنبيه: المساعد أداة تعليمية. راجع إجابات المسائل والمعلومات المهمة مع كتاب المدرسة أو معلم المادة.</div>
+  </aside>
+  <main class="main">
+    <section id="chatPage">
+      <div class="hero"><h2>اسأل المعلّم الذكي</h2><p>اكتب سؤالك أو أرفق صورة واضحة له. اطلب شرحًا مبسطًا أو حلًا خطوة بخطوة.</p></div>
+      <div class="subjects" id="subjectChips">
+        <button class="subject active" data-subject="عام">كل المواد</button>
+        <button class="subject" data-subject="اللغة العربية">العربي</button>
+        <button class="subject" data-subject="اللغة الإنجليزية">الإنجليزي</button>
+        <button class="subject" data-subject="الأحياء">الأحياء</button>
+        <button class="subject" data-subject="الكيمياء">الكيمياء</button>
+        <button class="subject" data-subject="الفيزياء">الفيزياء</button>
+        <button class="subject" data-subject="التربية الدينية">التربية الدينية</button>
+        <button class="subject" data-subject="اللغة الأجنبية الثانية">اللغة الثانية</button>
+      </div>
+      <div class="chat" id="chat">
+        <div class="welcome" id="welcome"><div class="big">✦</div><h3>أهلًا بك في المعلّم الذكي</h3><p>أنا مساعدك الدراسي. اسأل عن درس أو مفهوم أو مسألة، وسأحاول شرحها بلغة واضحة مع خطوات الحل. اختر المادة من الأعلى أو ابدأ سؤالك مباشرة.</p></div>
+      </div>
+      <div class="composer">
+        <div class="attach-preview" id="attachPreview"></div>
+        <div class="compose-row">
+          <input id="imageInput" type="file" accept="image/*" hidden>
+          <button class="icon-btn" id="attachBtn" title="إرفاق صورة">＋</button>
+          <textarea id="question" placeholder="اكتب سؤالك هنا..." rows="1"></textarea>
+          <button class="send" id="sendBtn">إرسال</button>
+        </div>
+        <div class="hint">لا تضع بيانات شخصية. الصور تُرسل لمعالجتها بواسطة مزود الذكاء الاصطناعي عند الضغط على إرسال.</div>
+      </div>
+    </section>
+    <section class="page" id="subjectsPage">
+      <h2>المواد الدراسية</h2><p style="color:#71817e;font-size:13px;line-height:1.8">المواد الأساسية لشعبة علمي علوم، مع المواد العامة التي يمكن إضافتها حسب المنهج المعتمد.</p>
+      <div class="cards" id="subjectCards"></div>
+    </section>
+    <section class="page" id="examsPage">
+      <h2>اختبار تدريبي سريع</h2><p style="color:#71817e;font-size:13px">أسئلة تجريبية مبدئية للتأكد من عمل قسم الاختبارات. سيتم استبدالها ببنك أسئلة موثق حسب المنهج.</p>
+      <div class="card" id="quizBox"></div>
+    </section>
+    <section class="page" id="libraryPage">
+      <h2>المكتبة التعليمية</h2><div class="cards">
+        <div class="card"><div class="symbol">📘</div><h3>ملخصات الدروس</h3><p>قسم مخصص لملخصات كل مادة ووحداتها.</p></div>
+        <div class="card"><div class="symbol">🧪</div><h3>القوانين والتعريفات</h3><p>مراجعة منظمة للقوانين والمفاهيم الأساسية.</p></div>
+        <div class="card"><div class="symbol">📝</div><h3>نماذج الامتحانات</h3><p>إضافة نماذج موثوقة مع الإجابات والتفسير.</p></div>
+      </div>
+    </section>
+    <section class="page" id="progressPage">
+      <h2>تقدمك الدراسي</h2><div class="cards">
+        <div class="card"><div class="symbol">💬</div><h3>الأسئلة التي طرحتها</h3><p id="questionCount">0 سؤال</p></div>
+        <div class="card"><div class="symbol">📚</div><h3>المادة الأكثر استخدامًا</h3><p id="favSubject">لم يُسجل بعد</p></div>
+      </div><p style="color:#71817e;font-size:12px;margin-top:15px">يُحفظ هذا الملخص على جهازك فقط في هذه النسخة التجريبية.</p>
+    </section>
+  </main>
+</div>
+<div class="footer">المعلّم الذكي AI · مشروع تعليمي مستقل</div>
+<script>
+const subjects = [
+ ["اللغة العربية","نحو وبلاغة وأدب وقراءة وتعبير"],["اللغة الأجنبية الأولى","قواعد ومفردات وقراءة وكتابة"],["الأحياء","شرح المفاهيم والرسوم والمقارنات"],["الكيمياء","المعادلات والحسابات والتفاعلات"],["الفيزياء","القوانين والمسائل والتطبيقات"],["التربية الدينية","المفاهيم والأسئلة المقررة"],["اللغة الأجنبية الثانية","قواعد ومفردات وتدريبات"],["التربية الوطنية","مراجعة المفاهيم والمحتوى المقرر"]
+];
+const $=id=>document.getElementById(id);
+let selectedSubject="عام", attachedFile=null, count=Number(localStorage.getItem("mai_count")||0);
+let subjectUsage=JSON.parse(localStorage.getItem("mai_usage")||"{}");
+function renderSubjects(){
+ $("subjectCards").innerHTML=subjects.map(([n,d])=>`<div class="card"><div class="symbol">📚</div><h3>${n}</h3><p>${d}</p><button class="subject" style="margin-top:12px" onclick="chooseSubject('${n}')">اسأل في المادة</button></div>`).join("");
+}
+function chooseSubject(name){selectedSubject=name;document.querySelectorAll(".subject").forEach(b=>b.classList.toggle("active",b.dataset.subject===name));showPage("chat");}
+function showPage(page){
+ document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ $("chatPage").style.display=page==="chat"?"flex":"none";
+ ["subjects","exams","library","progress"].forEach(p=>$(p+"Page").classList.toggle("show",p===page));
+ if(page==="progress"){ $("questionCount").textContent=count+" سؤال";let top=Object.entries(subjectUsage).sort((a,b)=>b[1]-a[1])[0];$("favSubject").textContent=top?top[0]:"لم يُسجل بعد";}
+}
+document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll("#subjectChips .subject").forEach(b=>b.addEventListener("click",()=>{selectedSubject=b.dataset.subject;document.querySelectorAll("#subjectChips .subject").forEach(x=>x.classList.toggle("active",x===b));}));
+function addBubble(text,who,extra=""){const el=document.createElement("div");el.className="bubble "+who;el.textContent=text;if(extra){const sm=document.createElement("small");sm.textContent=extra;el.appendChild(sm)}$("chat").appendChild(el);$("chat").scrollTop=$("chat").scrollHeight;return el;}
+$("attachBtn").onclick=()=>$("imageInput").click();
+$("imageInput").onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>3*1024*1024){alert("حجم الصورة يجب ألا يتجاوز 3 ميجابايت.");e.target.value="";return;}attachedFile=f;$("attachPreview").style.display="block";$("attachPreview").textContent="تم إرفاق: "+f.name;};
+function fileToBase64(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(",")[1]);r.onerror=reject;r.readAsDataURL(file);});}
+async function send(){
+ const q=$("question").value.trim();if(!q&&!attachedFile)return;
+ const prompt=q||"اشرح محتوى الصورة المرفقة وحل السؤال إن وُجد.";
+ addBubble((selectedSubject!=="عام"?"["+selectedSubject+"] ":"")+prompt,"user",attachedFile?"صورة مرفقة":"");
+ $("welcome")?.remove();$("question").value="";$("sendBtn").disabled=true;$("sendBtn").textContent="...";
+ const loading=addBubble("جارٍ إعداد الشرح...","bot");
+ try{
+   const body={message:prompt,subject:selectedSubject,history:[]};
+   if(attachedFile){body.image={mimeType:attachedFile.type,data:await fileToBase64(attachedFile)};}
+   const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+   const data=await res.json();if(!res.ok)throw new Error(data.error||"تعذر الاتصال بالمساعد.");
+   loading.textContent=data.reply||"لم تصل إجابة.";
+   count++;subjectUsage[selectedSubject]=(subjectUsage[selectedSubject]||0)+1;
+   localStorage.setItem("mai_count",String(count));localStorage.setItem("mai_usage",JSON.stringify(subjectUsage));
+ }catch(err){loading.textContent="حدثت مشكلة: "+err.message+"\nتأكد من إعداد مفتاح Gemini في Vercel ثم أعد المحاولة.";}
+ finally{$("sendBtn").disabled=false;$("sendBtn").textContent="إرسال";attachedFile=null;$("imageInput").value="";$("attachPreview").style.display="none";$("chat").scrollTop=$("chat").scrollHeight;}
+}
+$("sendBtn").onclick=send;$("question").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send();}});
+renderSubjects();
+const quiz=[{q:"أي العضيات مسؤولة أساسًا عن إنتاج معظم ATP في الخلية؟",a:["جهاز جولجي","الميتوكوندريا","الريبوسومات","الليسوسومات"],correct:1,why:"الميتوكوندريا هي الموقع الرئيس للتنفس الخلوي الهوائي وإنتاج معظم ATP."},{q:"ما وحدة قياس القوة في النظام الدولي؟",a:["الجول","الواط","النيوتن","الأوم"],correct:2,why:"القوة تقاس بالنيوتن."}];let qi=0,score=0;
+function drawQuiz(){const x=quiz[qi];$("quizBox").innerHTML=`<b>السؤال ${qi+1} من ${quiz.length}</b><div class="quiz-q">${x.q}</div>`+x.a.map((a,i)=>`<button class="answer" data-i="${i}">${["أ","ب","ج","د"][i]}. ${a}</button>`).join("")+`<p id="quizFeedback" style="font-size:13px;color:#52635f"></p>`;$("quizBox").querySelectorAll(".answer").forEach(b=>b.onclick=()=>{if($("quizFeedback").textContent)return;const ok=Number(b.dataset.i)===x.correct;if(ok)score++;$("quizFeedback").textContent=(ok?"إجابة صحيحة. ":"إجابة غير صحيحة. ")+x.why;const next=document.createElement("button");next.className="send";next.style.marginTop="12px";next.textContent=qi===quiz.length-1?"عرض النتيجة":"السؤال التالي";next.onclick=()=>{qi++;if(qi<quiz.length)drawQuiz();else $("quizBox").textContent=`انتهى الاختبار. نتيجتك ${score} من ${quiz.length}.`;};$("quizBox").appendChild(next);});}
+drawQuiz();
+</script>
+</body>
+</html>
